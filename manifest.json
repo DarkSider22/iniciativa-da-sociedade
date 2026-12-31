@@ -1,9 +1,9 @@
 {
   "name": "Iniciativa Castelo Celeste",
-  "version": "1.0.9",
+  "version": "1.1.1",
   "manifest_version": 1,
   "author": "Sociedade",
-  "description": "Iniciativa compacta com retratos de tokens animados, controle de rodadas e visualização por jogadores.",
+  "description": "Iniciativa compacta com retratos de tokens animados, controle de rodadas e atributos PV, PM e Defesa.",
   "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
   "action": {
     "title": "Iniciativa Castelo Celeste",

@@ -14,6 +14,11 @@ Selecione os tokens no mapa e use a opção contextual da Iniciativa Castelo Cel
 
 A versão estável usa sempre o mesmo endereço do manifest e as mesmas páginas de entrada (`index-stable.html` e `background-stable.html`). Essas páginas carregam diretamente os arquivos JavaScript e CSS versionados, que mudam a cada atualização. Depois de uma publicação, recarregue a sala; caso o navegador ou a CDN ainda sirvam a versão antiga, aguarde alguns minutos e recarregue novamente. O Owlbear pode manter em cache o número da versão exibido, mesmo quando o código atualizado já foi carregado. Quem instalou uma versão de teste ou uma versão estável anterior à adoção dessas páginas precisa reinstalar uma única vez pelo link permanente. Não mantenha duas versões ativas na mesma sala.
 
+
+### Atributos de combate
+
+Use **Atributos** no painel para registrar PV, PM e Defesa dos tokens. Os valores atuais podem exceder o máximo; as barras exibem o valor atual/máximo. O mestre pode controlar a visibilidade dos valores (trava privada por padrão para os atributos). Para o marcador de morte do Castelo Celeste, o token perde a cor quando PV atual é inferior a −10 (máximo até 20) ou a menos metade do PV máximo arredondada para baixo (máximo acima de 20); a igualdade com o limite não ativa o estado. A cura que retorna o token acima do limite restaura a cor. O turno e a entrada de iniciativa não são removidos automaticamente. A dessaturação usa a silhueta disponível; em imagens animadas, usa a máscara do primeiro quadro.
+
 ## Publicação de novas versões
 
 1. Gere o build, execute os testes e publique os novos bundles e HTML com nomes únicos/versionados, preservando os arquivos de versões anteriores.
