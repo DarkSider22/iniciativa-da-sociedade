@@ -10,7 +10,7 @@ No perfil do Owlbear Rodeo, adicione a extensão usando este endereço e habilit
 https://darksider22.github.io/iniciativa-da-sociedade/manifest.json
 ```
 
-Selecione os tokens no mapa e use a opção contextual da Iniciativa Castelo Celeste ou o botão de seleção no painel. Jogadores podem cadastrar e editar os próprios tokens; o mestre controla as rodadas e os turnos. O indicador destaca o contorno do token ativo quando sua transparência pode ser lida. A extensão não publica imagens de personagens nem envia dados a um servidor próprio.
+Selecione os tokens no mapa e use a opção contextual da Iniciativa Castelo Celeste ou o botão de seleção no painel. Jogadores podem cadastrar e editar os próprios tokens; o mestre controla as rodadas e os turnos. Quando o personagem ativo reduz sua iniciativa e cai na ordem, o próximo assume o turno; se alguém aumenta a iniciativa e ultrapassa o personagem ativo, assume seu turno. A rodada é preservada. O indicador destaca o contorno do token ativo quando sua transparência pode ser lida. A extensão não publica imagens de personagens nem envia dados a um servidor próprio.
 
 A versão estável usa sempre o mesmo endereço. Após uma atualização, pode ser necessário recarregar a sala para o Owlbear obter o manifest mais recente. Se uma versão de teste foi instalada por um endereço versionado, substitua-a uma única vez pelo link permanente. Não mantenha duas versões ativas na mesma sala.
 
