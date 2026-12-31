@@ -8,9 +8,9 @@
   "action": {
     "title": "Iniciativa Castelo Celeste",
     "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
-    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v109.html",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-stable.html",
     "height": 490,
     "width": 330
   },
-  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v109.html"
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-stable.html"
 }
