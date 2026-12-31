@@ -1,12 +1,12 @@
 {
-  "name": "Iniciativa da Sociedade",
+  "name": "Iniciativa Castelo Celeste",
   "version": "1.0.0",
   "manifest_version": 1,
   "author": "Sociedade",
   "description": "Iniciativa compacta com retratos de tokens animados, controle de rodadas e visualização por jogadores.",
   "icon": "https://darksider22.github.io/iniciativa-da-sociedade/icon.svg",
   "action": {
-    "title": "Iniciativa da Sociedade",
+    "title": "Iniciativa Castelo Celeste",
     "icon": "https://darksider22.github.io/iniciativa-da-sociedade/icon.svg",
     "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index.html",
     "height": 490,
