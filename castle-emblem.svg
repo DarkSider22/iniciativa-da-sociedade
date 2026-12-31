@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Castelo Celeste">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17234e"/><stop offset="1" stop-color="#765bab"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7c7"/><stop offset=".45" stop-color="#cb9b46"/><stop offset=".7" stop-color="#fff0a9"/><stop offset="1" stop-color="#a77727"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#b6c5f2"/></linearGradient><linearGradient id="roof" x2="0" y2="1"><stop stop-color="#e0c7ff"/><stop offset="1" stop-color="#675597"/></linearGradient></defs>
+<circle cx="64" cy="64" r="57" fill="url(#sky)" stroke="url(#gold)" stroke-width="4"/><circle cx="64" cy="64" r="51.5" fill="none" stroke="#eacc84" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/>
+<path d="M64 11 67 18 64 25 61 18ZM18 64l5-3 5 3-5 3ZM110 64l-5-3-5 3 5 3ZM64 111l3 5-3 5-3-5Z" fill="#ffe5a6"/>
+<path d="M33 38v10m-5-5h10m57-10v10m-5-5h10M42 26v5m-2.5-2.5h5m42 40v6m-3-3h6M31 68v6m-3-3h6" stroke="#ffe7a2" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<path d="M25 85V51h20V36h14V25h10v11h14v15h20v34Z" fill="url(#stone)" stroke="#2d3158" stroke-width="3" stroke-linejoin="round"/>
+<path d="M23 52 35 34l12 18ZM43 38l12-20 12 20ZM61 38l12-20 12 20ZM81 52l12-18 12 18Z" fill="url(#roof)" stroke="#36345e" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M55 20v-8l9 3-9 3m18 2v-8l9 3-9 3" fill="#f2cf73" stroke="#f2cf73" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M35 57v10m58-10v10M55 43v10m18-10v10" stroke="#5f6ba5" stroke-width="4" stroke-linecap="round"/>
+<path d="M52 86V71q12-16 24 0v15Z" fill="#62679c" stroke="#35375f" stroke-width="3"/><path d="M64 68v18" stroke="#e0c78e" stroke-width="1.8"/>
+<path d="M18 86c0-7 7-13 15-11 5-8 16-9 23-2 8-6 19-5 24 2 10-4 20 1 21 7 9 0 13 5 13 10 0 8-7 13-17 13H31c-12 0-20-5-20-12 0-4 3-6 7-7Z" fill="#f1f0ff" stroke="#8ea7df" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M34 94h60M42 99h44" stroke="#b7caff" stroke-width="2" stroke-linecap="round"/>
+<path d="M64 80l3.5 6-3.5 6-3.5-6Z" fill="#edc66c" stroke="#ba8a3e" stroke-width="1"/>
+</svg>
