@@ -1,0 +1,16 @@
+{
+  "name": "Castelo Celeste · Laboratório mobilidade",
+  "version": "1.4.4",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Laboratório: condições e bônus conforme a grade.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v143.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v144.html"
+}
