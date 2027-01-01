@@ -1,0 +1,12 @@
+# Castelo Celeste — 1.4.11 (laboratório)
+
+- Iniciativa do mestre sempre completa, sem alternância pela criatura ativa. Jogadores mantêm a visibilidade por percepção, dono, aliança e ocultação manual/nativa; a ordem real não é alterada.
+- Cadastro rápido nativo: o líder do mestre oculta temporariamente novas criaturas ao receber a notificação de inserção. Em geral o checkbox "Entrar oculto" começa desmarcado; um asset que já nasceu oculto mantém a escolha inicial. Se não marcado, o token é revelado ao concluir; se marcado, fica oculto. Para jogadores o estado original é restaurado ao concluir. O SDK notifica só depois de inserir, portanto um frame pré-notificação ainda pode existir; não é interceptação do dock nem garantia de sigilo absoluto. A extensão não altera os assets da biblioteca.
+- Cadastro de mestre/jogador inclui tamanho, altitude, PV, PM, DEF, RD, Furtividade opcional (vazio desativa, 0 é válido), e Enxame. Furtividade inicia atomicamente com a visibilidade final, sem exposição intermediária adicional. Cancelar/pular recupera a visibilidade desejada; desconexão/reconexão/expiração recuperam marcadores pendentes. Se a extensão for desativada antes de recuperar, reative no laboratório ou ajuste pelo olho nativo do mestre.
+- Enxame no cadastro e no menu Tamanho e voo para mestre ou proprietário jogador; ignora colisão em ambas as direções sem alterar grade, deslocamentos, atributos, auras, iniciativa ou permissão de editar tokens alheios.
+- Diferença de três ou mais categorias permite cruzar e terminar sobreposto (regra de mesa solicitada; a regra publicada T20 confirma atravessar, não a permanência). Médio/Colossal, Pequeno/Enorme, Minúsculo/Grande e diferenças maiores, nos dois sentidos. Os demais tokens mantêm as regras de colisão.
+- Mantém melhorias 1.4.9: encaixe por paridade 1/2/3/6, tamanho real e atualização automática, aliado/inimigo independente da privacidade de atributos e cura no início do turno do portador.
+- Laboratório: desative a versão estável e qualquer outra versão da mesma extensão para evitar que dois backgrounds gravem na mesma cena. Use sala de teste com tokens descartáveis. O manifesto estável não foi modificado.
+
+## Validação local
+31 execuções históricas 1.4.9/1.4.10, 3 suites novas (wizard, staging, 36 pares/Enxame), e 8 execuções adaptadas para os módulos 1.4.11. A UI de iniciativa e o editor de colisão foram exercitados com DOM/SDK simulados. Teste de dois clientes reais no laboratório continua recomendado; as garantias de autoridade/visibilidade dependem da SDK do Owlbear.
