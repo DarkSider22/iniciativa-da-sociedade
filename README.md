@@ -37,3 +37,7 @@ No editor de auras, o mestre configura bônus de Defesa e cura no início do tur
 
 ### Modo combate (1.4.1)
 O mestre pode ligar e desligar o Modo combate no painel de iniciativa. Desligado, o deslocamento não consome o orçamento por turno. Ligado, o limite de movimento calculado pela grade se aplica. A colisão permanece independente e o movimento inválido é corrigido após soltar o token.
+
+
+### Colisão durante o arraste (1.4.2)
+Na barra de ferramentas lateral, selecione **Mover com colisão · Castelo Celeste** (ícone de cubo). Arraste um token para mover até o limite da colisão ou do deslocamento disponível. O modo respeita as camadas nativas, categorias, voo e passagem permitida. Soltar em espaço ocupado mantém uma posição válida. O modo de seleção padrão permanece com validação após soltar, como proteção. A ferramenta não cria paredes nem altera a neblina. A colisão em arraste opera com um token por vez.
