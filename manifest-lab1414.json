@@ -1,0 +1,16 @@
+{
+  "name": "Castelo Celeste · Laboratório 1.4.14",
+  "version": "1.4.14",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Laboratório: prioridade visual de tokens menores e otimização de iniciativa.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v1414.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v1414.html"
+}
