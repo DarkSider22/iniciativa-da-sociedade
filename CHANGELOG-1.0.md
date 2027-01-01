@@ -1,6 +1,6 @@
 # Castelo Celeste — histórico da versão pública
 
-A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x** por solicitação do projeto. O código, os commits, os manifestos técnicos e os endereços anteriores permanecem preservados. A versão pública **1.0 oficial** é identificada tecnicamente como 1.4.13 para que a atualização no Owlbear seja monotônica e não pareça um downgrade. A promoção ao endereço permanente depende de confirmação após o laboratório.
+A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x** por solicitação do projeto. O código, os commits, os manifestos técnicos e os endereços anteriores permanecem preservados. A versão pública **1.0 oficial** é identificada tecnicamente como 1.4.13 para que a atualização no Owlbear seja monotônica e não pareça um downgrade. A promoção ao endereço permanente foi aprovada após os testes de laboratório.
 
 ## Pré-lançamentos
 
@@ -41,7 +41,7 @@ A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x*
 | 0.4.11 | 1.4.11 | Cadastro com ocultação temporária, Furtividade inicial e Enxame; exceção de colisão com diferença ≥3 categorias. |
 | 0.4.12 | 1.4.12 | Colisão ao mover, autoativação no modo nativo Movimento; laço/retângulo preservados; preview de proxies furtivos não transmitido à rede. |
 
-## 1.0 oficial — candidata técnica 1.4.13
+## 1.0 oficial — versão técnica 1.4.13
 
 - Nome exibido na iniciativa acompanha o texto nativo definido no token; renomear ou apagar atualiza a mesma linha; sem texto nativo, usa o nome do arquivo.
 - Nome opcional no cadastro rápido, para mestre e jogador.
@@ -51,6 +51,6 @@ A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x*
 
 - Estável/permanente: https://darksider22.github.io/iniciativa-da-sociedade/manifest.json
 - Laboratórios publicados: https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab148.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab149.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab1411.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab1412.json
-- Candidata: manifest-lab1413.json (publicação de laboratório separada do link permanente).
+- Laboratório final preservado: manifest-lab1413.json (não instale junto à versão permanente).
 
 O código histórico é consultável em https://github.com/DarkSider22/iniciativa-da-sociedade/commits/main/ . A tabela usa a identificação técnica dos commits/manifestos e os registros de cada iteração local. Mais de uma build laboratorial pode compartilhar o mesmo número; não foram criadas versões artificiais para distinguir esses commits.
