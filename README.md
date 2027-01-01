@@ -25,3 +25,9 @@ Use **Atributos** no painel para registrar PV, PM e Defesa dos tokens. Os valore
 2. Publique um manifest de teste com a versão incrementada e os caminhos dos novos arquivos (por exemplo, `manifest-v109.json`). Verifique se todos os arquivos estão disponíveis via HTTPS e valide a extensão em uma sala de teste.
 3. Só após aprovação, copie o conteúdo dos HTML de teste para as duas páginas de entrada estáveis (`index-stable.html` e `background-stable.html`), com os novos bundles já disponíveis no host. Atualize o número da versão no `manifest.json`, mas mantenha os endereços de entrada estáveis e o mesmo namespace de metadados para preservar os dados existentes. Assim, as instalações não dependem de uma nova leitura do manifest para carregar o código atualizado.
 4. Mantenha os arquivos e manifests anteriores disponíveis: salas antigas podem ainda carregá-los e permitem retornar a uma versão anterior, quando necessário.
+
+### Perigos complexos coletivos (1.3.1)
+
+Ative **Perigo complexo** no painel de iniciativa. O mestre marca um sucesso por participante na lista; quando o último turno avança para a próxima rodada, a soma coletiva recebe os sucessos marcados e as caixas são desmarcadas automaticamente. O mestre pode ajustar o total com +/− ou zerá-lo. O interruptor desativa e limpa as marcações pendentes sem apagar o total já obtido. Os contadores individuais de versões anteriores permanecem armazenados para compatibilidade, mas seus marcadores não são mais exibidos.
+
+O editor de tamanho e voo usa campos compactos, opções avançadas recolhíveis e o botão **Ampliar** para abrir a janela de duas colunas. Tokens voando exibem uma asa e sua altitude em metros; o marcador desaparece ao voltar ao solo.
