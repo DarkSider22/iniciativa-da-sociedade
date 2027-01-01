@@ -3,7 +3,7 @@
   "version": "1.1.5",
   "manifest_version": 1,
   "author": "Sociedade",
-  "description": "Iniciativa com atributos editáveis pelo token e pelo painel; barras de PV e PM, emblemas de Defesa e RD e brilho individual por token.",
+  "description": "Iniciativa, PV e PM, Defesa e RD editáveis, com brilho individual por token.",
   "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
   "action": {
     "title": "Iniciativa Castelo Celeste",
