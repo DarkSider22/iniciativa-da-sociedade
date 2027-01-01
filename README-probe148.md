@@ -1,0 +1,10 @@
+# Sonda local · somente laboratório
+Não é uma versão da extensão e não deve ser habilitada na sala principal. O manifest separado tem apenas uma interface de diagnóstico e um observador de itens locais. O diagnóstico nunca chama operações de atualização, criação ou exclusão de itens compartilhados nem escreve metadata de cena. Para teste com jogador real use uma cena descartável e um token criado por esse jogador.
+
+1. Instale manifest-probe148.json no laboratório, selecione uma imagem compartilhada de teste e clique **Criar réplica local**. A réplica aparece deslocada duas células. O original fica intocado.
+2. Feche o painel, tente selecionar e arrastar a réplica. Reabra e clique **Ver seleção e eventos**. Compare as coordenadas e o contador de eventos locais (registrado localmente pelo background). Confira se o ID selecionado é a réplica, não a origem. Repita com GM/jogador; a réplica deve existir somente no cliente que a criou.
+3. Clique **Limpar sonda local**. Selecione a imagem original e clique **Testar máscara SkSL** para criar um EFFECT local ATTACHMENT de alpha zero e blend SRC. Desmarque, clique sobre a posição do original, reabra o painel e verifique o ID selecionado. Se a imagem sumir mas o ID original ainda for selecionável, o efeito não oculta hit-test; descarte-o. Se a imagem não sumir, também descarte. A API Effects é experimental e pode falhar no navegador.
+4. Clique **Limpar sonda local** antes de desabilitar a sonda. Os temporários pertencem apenas ao cliente, e a limpeza remove somente itens com a chave probe-local-v148. O registro de eventos é localStorage vinculado ao ID da conexão e é limpo ao trocar cena ou remover a réplica.
+5. Mesmo que a réplica seja arrastável, isso não resolve a diferença entre ocultação nativa global e ocultação lógica, nem autoriza publicar uma ponte de movimento sem validar permissão, colisão e restauração. Nenhuma ponte é instalada por esta sonda.
+
+Referências oficiais: https://docs.owlbear.rodeo/extensions/apis/scene/local/ ; https://docs.owlbear.rodeo/extensions/reference/effects/ ; https://docs.owlbear.rodeo/extensions/reference/items/item/ ; https://extensions.owlbear.rodeo/smoke .

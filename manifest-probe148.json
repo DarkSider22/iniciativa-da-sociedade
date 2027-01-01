@@ -1,0 +1,16 @@
+{
+  "name": "Sonda Local Castelo Celeste · Laboratório",
+  "version": "1.4.8",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Diagnóstico reversível somente local: réplica, efeito e hit-test. Não modifica itens compartilhados.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Sonda local",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/probe-stealth-v148.html",
+    "height": 370,
+    "width": 340
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/probe-stealth-background-v148.html"
+}
