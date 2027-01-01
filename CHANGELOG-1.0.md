@@ -73,3 +73,6 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 
 ### Revisão técnica 1.4.18
 - Contorno do turno atual com intensidade reforçada e atrás das barras de atributos, preservando as cores configuradas e a silhueta do token.
+
+### Revisão técnica 1.4.19
+- Removida a chave redundante de automação da aura. Cura, Defesa e sustentação configuradas funcionam automaticamente enquanto a aura estiver ativa; desativar a aura suspende efeitos e custos.
