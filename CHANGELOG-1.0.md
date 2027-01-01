@@ -1,0 +1,56 @@
+# Castelo Celeste — histórico da versão pública
+
+A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x** por solicitação do projeto. O código, os commits, os manifestos técnicos e os endereços anteriores permanecem preservados. A versão pública **1.0 oficial** é identificada tecnicamente como 1.4.13 para que a atualização no Owlbear seja monotônica e não pareça um downgrade. A promoção ao endereço permanente depende de confirmação após o laboratório.
+
+## Pré-lançamentos
+
+| Histórico público | Versão técnica | Mudanças principais |
+|---|---|---|
+| 0.0 | 1.0 inicial | Iniciativa da Sociedade; identidade Castelo Celeste. |
+| 0.0.1 | 1.0.1 | Emblema e ícone refinados. |
+| 0.0.2 | 1.0.2 | Ações de iniciativa nos tokens. |
+| 0.0.3 | 1.0.3 | Correção do cache de comandos. |
+| 0.0.4 | 1.0.4 | Jogadores e menu contextual alternante. |
+| 0.0.5 | 1.0.5 | Indicador e menu por token. |
+| 0.0.6 | 1.0.6 | Brilho do token ativo. |
+| 0.0.7 | 1.0.7 | Contorno pela silhueta do token. |
+| 0.0.8 | 1.0.8 | Contornos vetoriais nativos e publicação no link permanente. |
+| 0.0.9 | 1.0.9 | Troca automática do turno ao alterar iniciativa; URLs permanentes de painel e background. |
+| 0.1.0 | 1.1.0 | PV, PM, Defesa e indicador de morte. |
+| 0.1.1 | 1.1.1 | Halo atualizado ao redimensionar token. |
+| 0.1.2 | 1.1.2 | Edição contextual; barras compactas. |
+| 0.1.3 | 1.1.3 | Emblemas DEF e RD. |
+| 0.1.4 | 1.1.4 | Brilho e leitura de PV/PM. |
+| 0.1.5 | 1.1.5 | Cores individuais e texto central. |
+| 0.1.6 | 1.1.6 | Números centralizados nas barras, cores por dono e ajustes de pixels. |
+| 0.1.7 | 1.1.7 | Glifos completos e sem recortes. |
+| 0.2.0 | 1.2.0 | Auras nativas por token. |
+| 0.3.0 | 1.3.0 | Tamanho, voo, colisão, deslocamento, testes e camadas nativas. |
+| 0.3.1 | 1.3.1 | Perigos complexos coletivos, voo e editor compacto. |
+| 0.4.0 | 1.4.0 | Automação de auras e cura. |
+| 0.4.1 | 1.4.1 | Auras automáticas, mobilidade, colisão e modo combate. |
+| 0.4.2 | 1.4.2 | Ferramenta de colisão durante arraste. |
+| 0.4.3 | 1.4.3 | Seletor nativo de colisão, testes individuais/coletivos, autosave e menu compacto. |
+| 0.4.4 | 1.4.4 | Percurso, auras, cópia de atributos e desempenho; limite de deslocamento removido, mantendo o tracker informativo. |
+| 0.4.5 | 1.4.5 | Alianças compartilhadas entre auras e colisão, cura do portador, correções de cache. |
+| 0.4.6 | 1.4.6 | Encaixe por tamanho, deslocamento vertical, alternância diagonal. |
+| 0.4.7 | 1.4.7 | Cadastro rápido de novos tokens do mestre/jogador. |
+| 0.4.8 | 1.4.8 | Furtividade e Percepção com visibilidade controlada por observador, réplicas locais. |
+| 0.4.9 | 1.4.9 | Encaixe de grades ímpares/pares, redimensionamento físico e tamanho automático; aliança de auras independente da privacidade. |
+| 0.4.10 | 1.4.10 | Candidato local: iniciativa normal do GM e visão do jogador por percepção, dono, aliados e ocultação manual. Incorporado em 0.4.11, sem manifesto público próprio. |
+| 0.4.11 | 1.4.11 | Cadastro com ocultação temporária, Furtividade inicial e Enxame; exceção de colisão com diferença ≥3 categorias. |
+| 0.4.12 | 1.4.12 | Colisão ao mover, autoativação no modo nativo Movimento; laço/retângulo preservados; preview de proxies furtivos não transmitido à rede. |
+
+## 1.0 oficial — candidata técnica 1.4.13
+
+- Nome exibido na iniciativa acompanha o texto nativo definido no token; renomear ou apagar atualiza a mesma linha; sem texto nativo, usa o nome do arquivo.
+- Nome opcional no cadastro rápido, para mestre e jogador.
+- Todos os recursos integrados das versões anteriores, com estados, dados e IDs preservados.
+
+## Endereços preservados
+
+- Estável/permanente: https://darksider22.github.io/iniciativa-da-sociedade/manifest.json
+- Laboratórios publicados: https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab148.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab149.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab1411.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab1412.json
+- Candidata: manifest-lab1413.json (publicação de laboratório separada do link permanente).
+
+O código histórico é consultável em https://github.com/DarkSider22/iniciativa-da-sociedade/commits/main/ . A tabela usa a identificação técnica dos commits/manifestos e os registros de cada iteração local. Mais de uma build laboratorial pode compartilhar o mesmo número; não foram criadas versões artificiais para distinguir esses commits.
