@@ -1,0 +1,16 @@
+{
+  "name": "Castelo Celeste · Laboratório colisão",
+  "version": "1.4.2",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Laboratório: ferramenta de movimento com colisão durante o arraste.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v141.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v142.html"
+}
