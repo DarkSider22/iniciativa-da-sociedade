@@ -80,3 +80,10 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 ### Revisão técnica 1.4.20
 - Defesa de aura: maior bônus efetivamente recebido mantém-se até reiniciar o combate, não muda a Defesa base; a regra de alcance antiga fica preservada no código de backup. Reiniciar limpa o registro; auras já sobrepostas precisam de nova exposição. Cura e sustentação permanecem inalteradas.
 - Ferramenta Áreas: cone, linha, esfera/círculo e quadrado/cubo. Regra do Castelo padrão (grade quadrada, 50% de cobertura, cones cardinais 60° e diagonais 90°, sem o conjurador, esferas em cantos). Lista todos os alvos visíveis sem aplicar dano. Coberturas alternativas para outras mesas; grades não compatíveis com estimativa sinalizada.
+
+### Revisão técnica 1.4.21
+- Prévia de áreas visível durante o arrasto e sincronizada entre participantes; destaque dos alvos detectáveis, sem alterar atributos.
+- Seleção nativa de formas pela barra superior, cone padrão de 60°, dimensões e espessura de contorno ajustáveis.
+- O brilho do turno continua sendo calculado a partir da área transparente da imagem, com curvas suavizadas externamente, e sem alteração da mídia original.
+- Símbolo Zzz nos tokens inconscientes (PV ≤ 0 sem atingir o limiar de morte), preservando o indicador de morte.
+- Opção de área persistente: identifica também tokens que atravessaram a zona; a marca de passagem termina no final do turno do próprio token. Reiniciar o combate limpa as passagens.
