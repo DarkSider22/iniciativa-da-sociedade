@@ -59,3 +59,8 @@ A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x*
 - Laboratórios das últimas revisões: manifest-lab1413.json, manifest-lab1414.json e manifest-lab1415.json (separados do link permanente).
 
 O código histórico é consultável em https://github.com/DarkSider22/iniciativa-da-sociedade/commits/main/ . A tabela usa a identificação técnica dos commits/manifestos e os registros de cada iteração local. Mais de uma build laboratorial pode compartilhar o mesmo número; não foram criadas versões artificiais para distinguir esses commits.
+
+### Revisão técnica 1.4.16
+- Auras sustentadas cobram PM no início do turno; se o portador começar inconsciente ou não puder pagar, a aura é desativada. Cura não afeta mortos.
+- Furtividade local assume a visão da ameaça ativa no turno do mestre; percepção às cegas com alcance configurável em metros. Originais ocultos pelo Owlbear podem permanecer translúcidos para GMs.
+- Suítes de regressão automatizadas: 58 passaram; duas suítes históricas permanecem com falhas preexistentes. Validação visual real será feita pelo mestre e jogador.

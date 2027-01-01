@@ -1,9 +1,9 @@
 {
   "name": "Iniciativa Castelo Celeste · 1.0 oficial",
-  "version": "1.4.15",
+  "version": "1.4.16",
   "manifest_version": 1,
   "author": "Sociedade",
-  "description": "Iniciativa, atributos, auras, furtividade, voo, colisão, cadastro rápido, grade e percurso.",
+  "description": "Iniciativa, atributos, auras sustentadas, furtividade por turno, percepção às cegas, voo e colisão.",
   "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
   "action": {
     "title": "Iniciativa Castelo Celeste",
