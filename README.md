@@ -31,3 +31,9 @@ Use **Atributos** no painel para registrar PV, PM e Defesa dos tokens. Os valore
 Ative **Perigo complexo** no painel de iniciativa. O mestre marca um sucesso por participante na lista; quando o último turno avança para a próxima rodada, a soma coletiva recebe os sucessos marcados e as caixas são desmarcadas automaticamente. O mestre pode ajustar o total com +/− ou zerá-lo. O interruptor desativa e limpa as marcações pendentes sem apagar o total já obtido. Os contadores individuais de versões anteriores permanecem armazenados para compatibilidade, mas seus marcadores não são mais exibidos.
 
 O editor de tamanho e voo usa campos compactos, opções avançadas recolhíveis e o botão **Ampliar** para abrir a janela de duas colunas. Tokens voando exibem uma asa e sua altitude em metros; o marcador desaparece ao voltar ao solo.
+
+### Auras automatizadas (1.4.0)
+No editor de auras, o mestre configura bônus de Defesa e cura no início do turno. O maior bônus ativo é aplicado sem alterar a Defesa base. A cura respeita o máximo de PV e preserva PV temporários acima do limite.
+
+### Modo combate (1.4.1)
+O mestre pode ligar e desligar o Modo combate no painel de iniciativa. Desligado, o deslocamento não consome o orçamento por turno. Ligado, o limite de movimento calculado pela grade se aplica. A colisão permanece independente e o movimento inválido é corrigido após soltar o token.
