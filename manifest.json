@@ -1,16 +1,16 @@
 {
   "name": "Iniciativa Castelo Celeste",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "manifest_version": 1,
   "author": "Sociedade",
-  "description": "Iniciativa, atributos, brilho, auras, voo, colisão por aliança, percurso e testes estendidos.",
+  "description": "Iniciativa, atributos, auras, voo, colisão por aliança, percurso e encaixe de tokens na grade.",
   "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
   "action": {
     "title": "Iniciativa Castelo Celeste",
     "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
-    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v145.html",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v146.html",
     "height": 490,
     "width": 330
   },
-  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v145.html"
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v146.html"
 }

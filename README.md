@@ -25,3 +25,7 @@ Ao publicar, o manifest aponta a arquivos versionados exclusivos, e as duas pág
 ## Publicação
 
 Publique novos módulos e HTML versionados, execute a suíte de regressão e teste numa sala de laboratório antes de atualizar o manifest permanente. Mantenha os HTML estáveis compatíveis com versões previamente instaladas. Não altere o namespace de dados nem remova arquivos históricos ainda usados por instalações antigas. Versões de teste não devem ser habilitadas junto com a versão estável.
+
+### 1.4.6 — Encaixe na grade e deslocamento vertical
+
+Em grade quadrada, a área de colisão de cada token combatente é alinhada às casas da cena. Tokens de dimensão par ficam centrados em um cruzamento; dimensões ímpares ficam centradas em uma casa. A regra usa a geometria da imagem, inclusive pivôs deslocados, e o snap nativo do Owlbear. O alinhamento ao carregar a cena preserva tokens travados e evita introduzir sobreposições. Movimentos posteriores são validados pela colisão antes de confirmar o encaixe. No contador de percurso, subida vertical custa o dobro e diagonal ascendente o triplo; descida vertical custa metade e diagonal descendente o custo normal (Tormenta20 Jogo do Ano, p. 238). O interruptor por token **Tracker de diagonal vertical** combina etapas horizontais e verticais enquanto está ligado. Ao desligar, o valor acumulado fica salvo e etapas futuras são independentes. Não há limite automático de deslocamento.
