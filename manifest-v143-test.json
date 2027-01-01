@@ -1,0 +1,16 @@
+{
+  "name": "Castelo Celeste · Laboratório v1.4.3",
+  "version": "1.4.3",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Laboratório: colisão no seletor normal.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v141.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v143.html"
+}
