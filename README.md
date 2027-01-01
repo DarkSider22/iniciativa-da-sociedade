@@ -1,6 +1,6 @@
 # Iniciativa Castelo Celeste — 1.0 oficial
 
-Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.17 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
+Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.18 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
 
 ## Instalação e atualização
 
@@ -14,7 +14,7 @@ O manifest permanente aponta a duas páginas estáveis, que carregam módulos ve
 
 ## Ferramentas
 
-- **Iniciativa:** cadastro de tokens, ordem, rodada, turno, retratos, nome definido no próprio token e brilho de contorno do ativo. O GM vê a lista completa e os jogadores veem entradas detectadas, sem alterar a ordem real. Jogadores podem alterar o brilho de seus próprios tokens.
+- **Iniciativa:** cadastro de tokens, ordem, rodada, turno, retratos, nome definido no próprio token e brilho de contorno do ativo reforçado, mantendo os atributos em primeiro plano. O GM vê a lista completa e os jogadores veem entradas detectadas, sem alterar a ordem real. Jogadores podem alterar o brilho de seus próprios tokens.
 - **Atributos:** PV/PM atuais e máximos, Defesa e RD, barras empilhadas, números centralizados, visibilidade por perfil e morte visual. Valores atuais podem exceder o máximo; curas automáticas não aumentam PV acima do máximo. Nos campos, +20 soma, -10 subtrai, =-10 define negativo; número sem sinal define e vazio remove. Alterações são salvas ao perder o foco.
 - **Duplicação:** ao copiar um token na mesma cena, PV, PM, Defesa, RD e configurações básicas de visibilidade acompanham a duplicata se houver um mestre conectado. Iniciativa e percurso continuam independentes.
 - **Tamanho, posição e voo:** altura física proporcional à grade, altitude em metros e símbolo de asa; colisão automática no modo nativo Movimento, considerando tamanho, altitude, camadas nativas e permissões. Laço e outras ferramentas permanecem nativos; o arraste de fundo move a câmera. Enxame e diferença de ≥3 categorias permitem sobreposição conforme as regras desta mesa. Criaturas menores aparecem acima das maiores na mesma camada.

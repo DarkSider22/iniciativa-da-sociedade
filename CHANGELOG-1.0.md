@@ -70,3 +70,6 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 - Percepção às cegas: campo circular estrito; criaturas fora da área não são detectadas por esse recurso.
 - Auras com salvamento automático; edição pelo dono (incluindo automação e auras públicas criadas pelo mestre) e pelo mestre em todos os tokens; auras privadas permanecem protegidas.
 - Testes novos de lógica e interface simulada; ocultação/restauração do original confirmada em uma sala de teste real.
+
+### Revisão técnica 1.4.18
+- Contorno do turno atual com intensidade reforçada e atrás das barras de atributos, preservando as cores configuradas e a silhueta do token.
