@@ -1,6 +1,6 @@
 # Iniciativa Castelo Celeste — 1.0 oficial
 
-Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.21 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
+Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.22 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
 
 ## Instalação e atualização
 
@@ -44,3 +44,6 @@ Em grade quadrada, a área de colisão de cada token combatente é alinhada às 
 Ao inserir uma nova imagem da camada Personagem ou Montaria, o autor recebe um assistente. Mestre: primeira etapa para ocultar (aplicado após a inserção, ao continuar) e declarar aliança, com inimigo como padrão. Mestre e jogador: segunda etapa com tamanho e atributos (PV/PM atuais e máximos, DEF/RD) e altitude ajustada à unidade da grade. Se só o máximo é preenchido, o valor atual recebe o máximo. Valores em branco não definem atributos. Pular mantém o já configurado. Os jogadores só podem configurar seus próprios tokens visíveis; a edição é validada pelo mestre líder, que precisa estar conectado. O assistente ignora itens existentes ao carregar a cena, cópias identificadas pelos marcadores de atributos e as demais camadas. Altura/tamanho que introduzem colisão são recusados. O Owlbear só notifica a extensão depois da inserção; ocultar no assistente não garante sigilo antes dessa notificação.
 
 O manifest permanente agora usa index-stable.html e background-stable.html com assets JS versionados; não é utilizado redirecionamento. Instalações que ainda guardam o manifest de uma versão anterior podem exigir uma atualização ou reinstalação única para adotar as páginas permanentes. Os manifests de laboratório usam HTML versionados. Não rode as duas versões juntas.
+
+### Manutenção
+A versão técnica 1.4.22 elimina redesenhos idênticos e guarda até 16 cálculos recentes de cobertura. Arquivos históricos são preservados para compatibilidade com clientes em cache, mas não são carregados pelo painel atual.

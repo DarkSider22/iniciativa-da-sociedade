@@ -87,3 +87,7 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 - O brilho do turno continua sendo calculado a partir da área transparente da imagem, com curvas suavizadas externamente, e sem alteração da mídia original.
 - Símbolo Zzz nos tokens inconscientes (PV ≤ 0 sem atingir o limiar de morte), preservando o indicador de morte.
 - Opção de área persistente: identifica também tokens que atravessaram a zona; a marca de passagem termina no final do turno do próprio token. Reiniciar o combate limpa as passagens.
+
+### Revisão técnica 1.4.22
+- Correção do HTML estável do painel para carregar os seletores de áreas atuais.
+- Limpeza da rotina de renderização: reúso de cobertura calculada, nenhuma atualização local para formas idênticas e heartbeat sem redesenho desnecessário. Arquivos históricos preservados.
