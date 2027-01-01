@@ -64,3 +64,9 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 - Auras sustentadas cobram PM no início do turno; se o portador começar inconsciente ou não puder pagar, a aura é desativada. Cura não afeta mortos.
 - Furtividade local assume a visão da ameaça ativa no turno do mestre; percepção às cegas com alcance configurável em metros. Originais ocultos pelo Owlbear podem permanecer translúcidos para GMs.
 - Suítes de regressão automatizadas: 58 passaram; duas suítes históricas permanecem com falhas preexistentes. Validação visual real será feita pelo mestre e jogador.
+
+### Revisão técnica 1.4.17
+- Furtividade: ocultação completa do original, inclusive para o mestre no turno de uma ameaça; aparência original preservada para restauração e réplicas autorizadas.
+- Percepção às cegas: campo circular estrito; criaturas fora da área não são detectadas por esse recurso.
+- Auras com salvamento automático; edição pelo dono (incluindo automação e auras públicas criadas pelo mestre) e pelo mestre em todos os tokens; auras privadas permanecem protegidas.
+- Testes novos de lógica e interface simulada; ocultação/restauração do original confirmada em uma sala de teste real.
