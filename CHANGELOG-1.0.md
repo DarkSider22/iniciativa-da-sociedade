@@ -1,6 +1,6 @@
 # Castelo Celeste — histórico da versão pública
 
-A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x** por solicitação do projeto. O código, os commits, os manifestos técnicos e os endereços anteriores permanecem preservados. A versão pública **1.0 oficial** é identificada tecnicamente como 1.4.13 para que a atualização no Owlbear seja monotônica e não pareça um downgrade. A promoção ao endereço permanente foi aprovada após os testes de laboratório.
+A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x** por solicitação do projeto. O código, os commits, os manifestos técnicos e os endereços anteriores permanecem preservados. A versão pública **1.0 oficial** é identificada tecnicamente como 1.4.15 para que a atualização no Owlbear seja monotônica e não pareça um downgrade. A versão pública usa o endereço permanente; a promoção só deve ocorrer após validação do laboratório.
 
 ## Pré-lançamentos
 
@@ -40,17 +40,22 @@ A numeração histórica abaixo foi reclassificada como pré-lançamentos **0.x*
 | 0.4.10 | 1.4.10 | Candidato local: iniciativa normal do GM e visão do jogador por percepção, dono, aliados e ocultação manual. Incorporado em 0.4.11, sem manifesto público próprio. |
 | 0.4.11 | 1.4.11 | Cadastro com ocultação temporária, Furtividade inicial e Enxame; exceção de colisão com diferença ≥3 categorias. |
 | 0.4.12 | 1.4.12 | Colisão ao mover, autoativação no modo nativo Movimento; laço/retângulo preservados; preview de proxies furtivos não transmitido à rede. |
+| 0.4.13 | 1.4.13 | Nome nativo na iniciativa e nome opcional no cadastro rápido; fluxo GM/PLAYER. |
+| 0.4.14 | 1.4.14 | Profundidade visual por tamanho na mesma camada, correções de réplicas e renderização incremental do painel; testes de performance. |
 
-## 1.0 oficial — versão técnica 1.4.13
+## 1.0 oficial — versão técnica 1.4.15
 
 - Nome exibido na iniciativa acompanha o texto nativo definido no token; renomear ou apagar atualiza a mesma linha; sem texto nativo, usa o nome do arquivo.
 - Nome opcional no cadastro rápido, para mestre e jogador.
+- Tokens menores à frente dos maiores dentro da mesma camada nativa, preservando a ordem dos tokens de mesmo tamanho e sincronizando a profundidade dos proxies furtivos.
+- Renderização incremental do painel e reconciliação sem novas gravações quando apenas posição ou metadados irrelevantes mudam.
+- Arraste de fundo no modo Movimento via fallback de câmera local, sem modificar tokens nem interferir no laço de seleção.
 - Todos os recursos integrados das versões anteriores, com estados, dados e IDs preservados.
 
 ## Endereços preservados
 
 - Estável/permanente: https://darksider22.github.io/iniciativa-da-sociedade/manifest.json
 - Laboratórios publicados: https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab148.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab149.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab1411.json, https://darksider22.github.io/iniciativa-da-sociedade/manifest-lab1412.json
-- Laboratório final preservado: manifest-lab1413.json (não instale junto à versão permanente).
+- Laboratórios das últimas revisões: manifest-lab1413.json, manifest-lab1414.json e manifest-lab1415.json (separados do link permanente).
 
 O código histórico é consultável em https://github.com/DarkSider22/iniciativa-da-sociedade/commits/main/ . A tabela usa a identificação técnica dos commits/manifestos e os registros de cada iteração local. Mais de uma build laboratorial pode compartilhar o mesmo número; não foram criadas versões artificiais para distinguir esses commits.
