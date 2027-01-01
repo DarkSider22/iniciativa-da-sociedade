@@ -1,0 +1,16 @@
+{
+  "name": "Iniciativa Castelo Celeste",
+  "version": "1.2.0",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Iniciativa, atributos e brilho individual de tokens, com auras personalizáveis.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v120.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v120.html"
+}
