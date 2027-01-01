@@ -1,0 +1,16 @@
+{
+  "name": "Iniciativa Castelo Celeste",
+  "version": "1.1.6",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Iniciativa, PV e PM, Defesa e RD editáveis, com brilho individual por token.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v116c.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v116c.html"
+}

@@ -1,0 +1,10 @@
+export const GLOW_KEY="br.sociedade.iniciativa.v1/glow-color-v1";
+export const DEFAULT_GLOW="#F4C876";
+export function normalizeGlow(value){return typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value)?value.toUpperCase():null}
+export function glowColorForBand(value,original,index){const color=normalizeGlow(value)||DEFAULT_GLOW;if(color===DEFAULT_GLOW)return original;const weights=[-.16,-.08,0,.22,.44],f=weights[Math.min(4,index)]??0;const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)).map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return "#"+rgb.map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase()}
+
+export const TOKEN_GLOW_KEY="br.sociedade.iniciativa.v1/token-glow-color-v1";
+export function tokenGlow(token,fallback=DEFAULT_GLOW){return normalizeGlow(token?.metadata?.[TOKEN_GLOW_KEY])||normalizeGlow(fallback)||DEFAULT_GLOW}
+function elm(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+export function createTokenGlowControl(token,fallback,onChange){const container=elm("div","token-glow-control"),label=elm("label","token-glow-label","Brilho deste token"),input=elm("input","token-glow-picker"),status=elm("span","token-glow-status"),reset=elm("button","token-glow-reset","Padrão");input.type="color";input.setAttribute("aria-label","Cor do brilho deste token");reset.type="button";reset.setAttribute("aria-label","Restaurar brilho padrão deste token");label.append(input,status);container.append(label,reset);input.onchange=()=>{const color=normalizeGlow(input.value);if(color){status.textContent=color;reset.disabled=false;onChange(color)}};reset.onclick=()=>{reset.disabled=true;onChange(null)};syncTokenGlowControl(container,token,fallback);return container}
+export function syncTokenGlowControl(container,token,fallback){if(!container||!token)return;const color=normalizeGlow(token.metadata?.[TOKEN_GLOW_KEY]),input=container.querySelector(".token-glow-picker"),status=container.querySelector(".token-glow-status"),reset=container.querySelector(".token-glow-reset");input.value=tokenGlow(token,fallback);status.textContent=color||"Da sala";reset.disabled=!color}
