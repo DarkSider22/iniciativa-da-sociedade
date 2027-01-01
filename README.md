@@ -19,7 +19,7 @@ Ao publicar, o manifest aponta a arquivos versionados exclusivos, e as duas pág
 - **Duplicação:** ao copiar um token na mesma cena, PV, PM, Defesa, RD e configurações básicas de visibilidade acompanham a duplicata se houver um mestre conectado. Iniciativa e percurso continuam independentes.
 - **Tamanho, posição e voo:** altura física proporcional à grade, altitude em metros e símbolo de asa; colisão na ferramenta normal de seleção, considerando tamanho, altitude, camadas nativas e permissões de jogador/mestre.
 - **Percurso:** distância informativa na lista da iniciativa, proporcional ao grid, sem bloqueio por orçamento de movimento; voltar à origem do turno zera o contador.
-- **Auras:** alcance e aparência personalizados; DEF efetiva dinâmica; cura automática no início do turno do portador para todos os alvos válidos dentro do alcance, com opção de incluir o portador. O mestre pode definir a aliança independentemente da visibilidade dos atributos.
+- **Auras:** alcance e aparência personalizados; DEF efetiva dinâmica; cura automática no início do turno do portador para todos os alvos válidos dentro do alcance, com opção de incluir o portador. O mestre pode definir a aliança independentemente da visibilidade dos atributos; a mesma aliança vale para auras e colisão.
 - **Testes estendidos:** modo individual e opção coletiva para perigos complexos; marcações na iniciativa são contabilizadas na rodada seguinte.
 
 ## Publicação
