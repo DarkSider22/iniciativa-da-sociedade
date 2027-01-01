@@ -1,0 +1,16 @@
+{
+  "name": "Castelo Celeste · Laboratório 1.4.9",
+  "version": "1.4.9",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Laboratório: encaixe da grade, tamanho físico automático e aliança das auras corrigidos.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v149.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v149.html"
+}
