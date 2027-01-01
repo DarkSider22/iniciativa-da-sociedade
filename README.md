@@ -41,3 +41,9 @@ O mestre pode ligar e desligar o Modo combate no painel de iniciativa. Desligado
 
 ### Colisão durante o arraste (1.4.2)
 Na barra de ferramentas lateral, selecione **Mover com colisão · Castelo Celeste** (ícone de cubo). Arraste um token para mover até o limite da colisão ou do deslocamento disponível. O modo respeita as camadas nativas, categorias, voo e passagem permitida. Soltar em espaço ocupado mantém uma posição válida. O modo de seleção padrão permanece com validação após soltar, como proteção. A ferramenta não cria paredes nem altera a neblina. A colisão em arraste opera com um token por vez.
+
+
+### Atualização 1.4.3
+O seletor e a ferramenta de movimento nativos ativam automaticamente o modo de colisão. Os modos originais de seleção continuam disponíveis pela barra superior quando for necessário editar ou mover múltiplos objetos. Os atributos salvam ao clicar fora do campo ou usar Enter, incluindo ajustes relativos. Perigos complexos usam contadores individuais por padrão; o interruptor Coletivo mantém um total separado. Auras consideram a área ocupada dos alvos, não apenas seu centro, e podem afetar o portador e todos os outros alvos elegíveis simultaneamente.
+
+Os controles continuam no menu contextual nativo com rótulos compactos, respeitando a largura de iframe definida pelo Owlbear.
