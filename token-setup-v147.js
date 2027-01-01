@@ -1,0 +1,107 @@
+// Native item insertion is observable only after Owlbear has added the item.
+import {COPY_SOURCE_KEY} from "./token-copy-stats-v144c.js";
+import {ALLEGIANCE_KEY} from "./aura-core-v145c.js";
+import {CATEGORIES,scaleToMeters} from "./collision-core-v146.js";
+export const SETUP_KEY="br.sociedade.iniciativa.v1/quick-setup-v1";
+export const MODAL_ID="br.sociedade.iniciativa.v1/quick-setup";
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
+export const isNewCombatToken=item=>item?.type==="IMAGE"&&["CHARACTER","MOUNT"].includes(item.layer)&&typeof item.id==="string"&&!item.metadata?.[SETUP_KEY]&&!(typeof item.metadata?.[COPY_SOURCE_KEY]==="string"&&item.metadata[COPY_SOURCE_KEY]!==item.id);
+export function canSetup(item,actor){return isNewCombatToken(item)&&item.createdUserId===actor?.id&&(actor.role==="GM"||(actor.role==="PLAYER"&&item.visible!==false))}
+export function validateSetup(data,role,meters){
+ if(!data||typeof data!=="object"||!["entry","finish","skip"].includes(data.step))return false;
+ if(data.step==="skip")return true;
+ if(data.step==="entry")return role==="GM"&&typeof data.hidden==="boolean"&&["players","enemies"].includes(data.allegiance);
+ if(data.category!==null&&!CATEGORIES.includes(data.category))return false;
+ if(!Number.isFinite(data.altitude)||data.altitude<0||data.altitude>10000||Math.abs(data.altitude/meters-Math.round(data.altitude/meters))>1e-6)return false;
+ const patch=data.stats;if(!patch||typeof patch!=="object"||Array.isArray(patch))return false;
+ return Object.entries(patch).every(([k,v])=>["pv","pvMax","pm","pmMax","defense","rd"].includes(k)&&Number.isSafeInteger(v)&&(!k.endsWith("Max")&&k!=="rd"||v>=0));
+}
+export function trackNewItems(){
+ let known=new Set(),fresh=new Set(),ready=false;
+ return {
+ reset(items){known=new Set(items.map(i=>i.id));fresh.clear();ready=true},
+ clear(){known.clear();fresh.clear();ready=false},
+ observe(items){
+   const additions=[];if(!ready)return additions;
+   const present=new Set(items.map(i=>i.id));
+   for(const item of items)if(!known.has(item.id)){known.add(item.id);if(isNewCombatToken(item)){fresh.add(item.id);additions.push(item)}}
+   for(const id of fresh)if(!present.has(id))fresh.delete(id);
+   return additions;
+ },
+ has(id){return ready&&fresh.has(id)},finish(id){fresh.delete(id)}
+ };
+}
+export function startTokenSetupWizard(OBR,{namespace,statsKey,getCollision,applyStats,normalizeStats}){
+ const tracker=trackNewItems();let generation=0,ready=false,actor=null,queue=[],active=null,opening=false,disposed=false;
+ const resultChannel=namespace+"/quick-setup-result",localChannel=namespace+"/quick-setup-local";
+ const fail=(actor,cmd,reason)=>respond(actor,cmd,false,reason);
+ function respond(actor,cmd,ok,reason=""){if(typeof cmd.requestId==="string")return OBR.broadcast.sendMessage(resultChannel,{actorId:actor.id,requestId:cmd.requestId,ok,reason},{destination:"ALL"}).catch(console.warn)}
+ async function next(){
+  if(disposed||!ready||active||opening)return;opening=true;const stamp=generation;
+  try{
+   while(queue.length&&ready&&generation===stamp){
+    const id=queue.shift(),items=await OBR.scene.items.getItems([id]),item=items[0];
+    const [meta,others,connectionId,role,userId]=await Promise.all([OBR.scene.getMetadata(),OBR.party.getPlayers(),OBR.player.getConnectionId(),OBR.player.getRole(),OBR.player.getId()]);
+    if(!ready||generation!==stamp)return;
+    const same=[...others,{id:userId,connectionId}].filter(p=>p.id===userId).sort((a,b)=>String(a.connectionId).localeCompare(String(b.connectionId)));
+    if(!tracker.has(id)||!canSetup(item,{id:userId,role})||own(meta[statsKey],id)||same[0]?.connectionId!==connectionId)continue;
+    const url=new URL("./token-setup-editor-v147.html",location.href);url.searchParams.set("id",id);
+    active=id;
+    try{await OBR.modal.open({id:MODAL_ID,url:url.href,width:340,height:440})}catch(err){active=null;console.warn("[Castelo Celeste] abertura do assistente",err);continue}
+    if(generation!==stamp||!ready){active=null;await OBR.modal.close(MODAL_ID).catch(()=>{});return}
+    break;
+   }
+  }finally{opening=false;if(!active&&queue.length&&ready)queueMicrotask(next)}
+ }
+ async function reset(){
+  const stamp=++generation;ready=false;tracker.clear();queue=[];const old=active;active=null;if(old)await OBR.modal.close(MODAL_ID).catch(()=>{});
+  if(!await OBR.scene.isReady()||disposed||generation!==stamp)return;
+  const [items,id,role,connectionId]=await Promise.all([OBR.scene.items.getItems(),OBR.player.getId(),OBR.player.getRole(),OBR.player.getConnectionId()]);
+  if(disposed||generation!==stamp)return;actor={id,role,connectionId};tracker.reset(items);ready=true;
+ }
+ const onStorage=e=>{if(e.key!==namespace+"/quick-setup-closed"||!e.newValue)return;try{const d=JSON.parse(e.newValue);if(d.id===active&&d.connectionId===actor?.connectionId){active=null;next()}}catch{}};
+ if(typeof addEventListener==="function")addEventListener("storage",onStorage);
+ const listeners=[
+  OBR.scene.onReadyChange(()=>reset().catch(console.error)),
+  OBR.scene.items.onChange(items=>{if(!ready)return;const added=tracker.observe(items);for(const item of added)if(canSetup(item,actor))queue.push(item.id);if(active&&!items.some(i=>i.id===active)){active=null;OBR.modal.close(MODAL_ID).catch(()=>{}).finally(next)}else next()}),
+  OBR.player.onChange(p=>{if(actor&&p.id===actor.id)actor={id:p.id,role:p.role,connectionId:p.connectionId}}),
+  OBR.broadcast.onMessage(localChannel,({data,connectionId})=>{if(connectionId!==actor?.connectionId||data?.id!==active)return;if(data.type==="closed"){active=null;next()}})
+ ];
+ reset().catch(console.error);
+ // Called only inside the existing master command queue, after authenticated
+ // connection and leader resolution. A new ID is never eligible after reset.
+ async function handleCommand(sender,cmd,still){
+  const id=cmd?.ids?.[0],stamp=generation;
+  const current=()=>!disposed&&ready&&stamp===generation&&still();
+  if(!current()||!Array.isArray(cmd.ids)||cmd.ids.length!==1||!tracker.has(id))return fail(sender,cmd,"Este token não é uma nova inserção.");
+  const [items,meta,scale]=await Promise.all([OBR.scene.items.getItems(),OBR.scene.getMetadata(),OBR.scene.grid.getScale()]);
+  const item=items.find(t=>t.id===id),data=cmd.setup;
+  if(!current()||!canSetup(item,sender)||own(meta[statsKey],id))return fail(sender,cmd,"Token já configurado ou sem permissão.");
+  if(!validateSetup(data,sender.role,scaleToMeters(scale)))return fail(sender,cmd,"Confira os valores informados.");
+  if(data.step==="entry"){
+   let applied=false;
+   await OBR.scene.items.updateItems([id],drafts=>{const t=drafts[0];if(!current()||!tracker.has(id)||!canSetup(t,sender))return;t.visible=!data.hidden;t.metadata??={};t.metadata[ALLEGIANCE_KEY]=data.allegiance;applied=true});
+   return respond(sender,cmd,applied,applied?"":"O token mudou durante a configuração.");
+  }
+  if(data.step==="finish"){
+   const patch=data.stats;
+   const before=normalizeStats(meta[statsKey]),stats=Object.keys(patch).length?applyStats(before,items,sender,{op:"stats",ids:[id],patch}):before;
+   if(!stats)return fail(sender,cmd,"Atributos inválidos.");
+   const collision=getCollision();
+   if(!collision||!await collision.configureNew(sender,{op:"collision-config",ids:[id],patch:{category:data.category,altitude:data.altitude},resize:!!data.category},()=>current()&&tracker.has(id)))return fail(sender,cmd,"O tamanho ou a altitude não cabem neste espaço. Reposicione o token ou altere os valores.");
+   if(!current())return;
+   if(Object.keys(patch).length){
+    const latest=await OBR.scene.getMetadata();
+    if(!current())return;
+    const freshItems=await OBR.scene.items.getItems();
+    const next=applyStats(normalizeStats(latest[statsKey]),freshItems,sender,{op:"stats",ids:[id],patch});
+    if(!next)return fail(sender,cmd,"Não foi possível salvar os atributos.");
+    await OBR.scene.setMetadata({[statsKey]:next});
+   }
+  }
+  if(!current())return;
+  await OBR.scene.items.updateItems([id],drafts=>{const t=drafts[0];if(t&&current()&&t.createdUserId===sender.id){t.metadata??={};t.metadata[SETUP_KEY]=id}});
+  tracker.finish(id);return respond(sender,cmd,true);
+ }
+ return {handleCommand,dispose(){disposed=true;if(typeof removeEventListener==="function")removeEventListener("storage",onStorage);generation++;ready=false;queue=[];tracker.clear();for(const un of listeners)un?.();if(active)OBR.modal.close(MODAL_ID).catch(()=>{});active=null}};
+}

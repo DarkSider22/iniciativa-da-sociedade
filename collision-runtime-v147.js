@@ -1,0 +1,269 @@
+import {
+ COLLISION_KEY,COLLISION_SCENE_KEY,MOVEMENT_DISTANCE_KEY,readDistanceTracker,syncDistanceTracker,trackAcceptedDistance,readCollision,readSceneRule,scaleToMeters,
+ deriveToken,resizeForCategory,validateBatch,validateEndTurn,isCollisionEditable,normalizeCommandSettings,snapFootprintPosition,nativeGridCorner,alignedPosition,overlaps
+} from "./collision-core-v146.js";
+
+const clone=x=>JSON.parse(JSON.stringify(x??null));
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const fingerprint=item=>JSON.stringify([item?.position,item?.scale,item?.rotation??0,item?.metadata?.[COLLISION_KEY],item?.image?.width,item?.image?.height,item?.grid,item?.layer]);
+const transformFingerprint=item=>{const s=readCollision(item);return JSON.stringify([item?.position,item?.scale,item?.rotation??0,s.category,s.height,s.altitude])};
+const shapeSource=item=>JSON.stringify([item?.image?.url,item?.image?.width,item?.image?.height,item?.grid,item?.layer]);
+const notice=(obr,text)=>obr.notification.show(text,"WARNING").catch(()=>{});
+const rawTokens=(items,grid,metadata,statsKey,knownPlayers,namespace)=>{const players=[...knownPlayers],stats=metadata?.[statsKey],entries=metadata?.[namespace]?.entries;return items.map(item=>deriveToken(item,grid.dpi,grid.meters,stats?.[item.id],players,!!entries?.[item.id])).filter(Boolean)};
+const defaultGrid={dpi:150,meters:1.5,type:"SQUARE",measurement:"CHEBYSHEV"};
+export function startCollisionSystem(OBR, {namespace,statsKey}) {
+ let epoch=0,ready=false,leader=false,grid=defaultGrid,meta={},initiative={},tracker=readDistanceTracker({}),accepted=[],latest=[],knownPlayers=new Set,me=null;
+ let queue=Promise.resolve(),timer=null,bootPromise=null,rollbackAttempts=new Map(),acceptedMoved=new Set();
+ function serial(fn){const stamp=epoch;const run=queue.then(()=>stamp===epoch?fn(stamp):false);queue=run.catch(e=>console.warn("[Castelo Celeste] colisao",e));return run}
+ const sameScene=stamp=>stamp===epoch&&ready;
+ const enableCollision=()=>readSceneRule(meta).enabled&&grid.type==="SQUARE";
+ const derive=items=>rawTokens(items,grid,meta,statsKey,knownPlayers,namespace);
+ async function loadGrid(){const [dpi,scale,type,measurement]=await Promise.all([OBR.scene.grid.getDpi(),OBR.scene.grid.getScale(),OBR.scene.grid.getType(),OBR.scene.grid.getMeasurement()]);return {dpi,meters:scaleToMeters(scale),type,measurement,corner:await nativeGridCorner(OBR.scene.grid,dpi,type)}}
+ async function whoLeads() {
+   const [id,role,connectionId,others]=await Promise.all([OBR.player.getId(),OBR.player.getRole(),OBR.player.getConnectionId(),OBR.party.getPlayers()]);
+   me={id,role,connectionId};for(const p of [me,...others])if(p.role==="PLAYER")knownPlayers.add(p.id);
+   const gm=[me,...others].filter(p=>p.role==="GM").sort((a,b)=>String(a.connectionId).localeCompare(String(b.connectionId)))[0];
+   return role==="GM"&&gm?.connectionId===connectionId;
+ }
+ async function persistDistance(stamp,next){
+   if(!sameScene(stamp)||!leader||equal(next,tracker))return;
+   tracker=next;try{await OBR.scene.setMetadata({[MOVEMENT_DISTANCE_KEY]:tracker})}catch(err){console.warn("[Castelo Celeste] distância informativa",err)}
+ }
+ async function resetScene() {
+   clearTimeout(timer);timer=null;const stamp=++epoch;ready=false;leader=false;accepted=[];latest=[];acceptedMoved.clear();rollbackAttempts.clear();
+   const loading=(async()=>{
+     if(!await OBR.scene.isReady()||stamp!==epoch)return;
+     const [g,m,items,isLeader]=await Promise.all([loadGrid(),OBR.scene.getMetadata(),OBR.scene.items.getItems(),whoLeads()]);
+     if(stamp!==epoch)return;grid=g;meta=m;initiative=m?.[namespace]||{};tracker=readDistanceTracker(meta);latest=items;accepted=derive(items);
+     ready=true;leader=isLeader;
+     if(leader){
+       // Correct legacy/off-grid tokens on entering a square scene without
+       // charging movement or shifting a locked token or creating a collision.
+       await alignExisting(stamp);
+       await persistDistance(stamp,syncDistanceTracker(tracker,initiative,accepted));
+     }
+   })().catch(e=>console.warn("[Castelo Celeste] início da colisão",e));
+   bootPromise=loading;await loading;
+ }
+ async function alignExisting(stamp){
+   if(!sameScene(stamp)||!leader||grid.type!=="SQUARE")return;
+   const plans=new Map(),working=[...accepted];
+   for(let i=0;i<working.length;i++){
+     const token=working[i];if(token.item.locked)continue;
+     const p=snapFootprintPosition(token,token.item.position,grid);
+     if(alignedPosition(p,token.item.position))continue;
+     const next={...token,item:{...token.item,position:p},center:{x:p.x+token.geom.centerOffset.x,y:p.y+token.geom.centerOffset.y}};
+     if(enableCollision()&&working.some(o=>o.id!==token.id&&overlaps(next,o)))continue;
+     plans.set(token.id,{position:p,expected:fingerprint(token.item)});
+     working[i]=next;
+   }
+   if(!plans.size)return;
+   await OBR.scene.items.updateItems([...plans.keys()],drafts=>{
+     for(const item of drafts){const p=plans.get(item.id);if(p&&!item.locked&&fingerprint(item)===p.expected)item.position={...p.position}}
+   });
+   if(!sameScene(stamp))return;
+   latest=await OBR.scene.items.getItems();accepted=derive(latest);
+   // Keep any existing distance total; translate origins for an unchanged
+   // position corrected at boot, so returning there still resets the counter.
+   const moved=new Map(accepted.map(t=>[t.id,t]));
+   const rows={...tracker.rows};
+   for(const token of working){
+     if(!plans.has(token.id)||!rows[token.id])continue;
+     const actual=moved.get(token.id),oldItem=latest.find(i=>i.id===token.id);
+     if(!actual||!oldItem||!alignedPosition(actual.item.position,plans.get(token.id).position))continue;
+     const row=rows[token.id],prior=token.geom.center;
+     if(Math.abs(row.origin.x-prior.x)<.001&&Math.abs(row.origin.y-prior.y)<.001)rows[token.id]={...row,origin:{...row.origin,x:actual.center.x,y:actual.center.y}};
+   }
+   await persistDistance(stamp,{...tracker,rows});
+ }
+ function classifyNewSource(previous,current) {
+   // A change of layer/source image is a setup operation: it has no safe
+   // transform-only rollback. Re-baseline only that changed item; never
+   // overwrite a replacement image/grid definition made by a GM.
+   const map=new Map(previous.map(t=>[t.id,t]));
+   return current.map(t=>{const old=map.get(t.id);return old&&shapeSource(old.item)===shapeSource(t.item)?old:t});
+ }
+ async function restore(stamp,ids,old,current,reason) {
+   if(!ids.length||!sameScene(stamp)||!leader)return;
+   const expected=new Map(current.map(t=>[t.id,fingerprint(t.item)])),prior=new Map(old.map(t=>[t.id,t.item]));
+   const retryIds=ids.filter(id=>{
+     const key=id+"|"+expected.get(id);
+     const n=rollbackAttempts.get(key)||0;rollbackAttempts.set(key,n+1);return n<2&&prior.has(id)
+   });
+   if(!retryIds.length){notice(OBR,"Colisão não corrigida automaticamente. Confira a posição dos tokens.");return}
+   let restored=0;
+   try{
+     await OBR.scene.items.updateItems(retryIds,drafts=>{
+       for(const item of drafts) {
+         const prev=prior.get(item.id);
+         if(!prev||fingerprint(item)!==expected.get(item.id))continue; // another move won the race
+         item.position={...prev.position};item.scale={...prev.scale};item.rotation=prev.rotation??0;
+         const p=readCollision(prev),n=readCollision(item);
+         if(p.category!==n.category||p.height!==n.height||p.altitude!==n.altitude) {
+           item.metadata??={};item.metadata[COLLISION_KEY]={...n,category:p.category,height:p.height,altitude:p.altitude};
+         }
+         restored++;
+       }
+     });
+   }catch(err){notice(OBR,"Falha ao desfazer o movimento inválido.");console.warn("[Castelo Celeste] rollback",err)}
+   if(restored&&sameScene(stamp)) {
+     notice(OBR,"Movimento bloqueado pela colisão. Posição anterior restaurada.");
+     // Notify owner(s) without revealing hidden obstacle IDs or coordinates.
+     const owners=[...new Set(current.filter(t=>retryIds.includes(t.id)).map(t=>t.item.createdUserId).filter(id=>knownPlayers.has(id)))];
+     if(owners.length)OBR.broadcast.sendMessage(namespace+"/collision-notification",{owners,reason},{destination:"ALL"}).catch(()=>{});
+   }
+   // Always verify the live result: updateItems may have rejected a stale
+   // transform or a concurrent user may have moved again during the write.
+   if(sameScene(stamp))schedule(await OBR.scene.items.getItems());
+ }
+ async function evaluate(stamp,items) {
+   if(!sameScene(stamp))return;latest=items;
+   if(!leader)return
+   const raw=derive(items),old=classifyNewSource(accepted,raw),prior=new Map(accepted.map(t=>[t.id,t]));
+   const corrections=new Map();
+   // Only combat tokens; never move maps, locked scenery or untouched items.
+   if(grid.type==="SQUARE")for(const t of raw){
+     const prev=prior.get(t.id);
+     if(t.item.locked||(prev&&transformFingerprint(prev.item)===transformFingerprint(t.item)&&shapeSource(prev.item)===shapeSource(t.item)))continue;
+     let p=snapFootprintPosition(t,t.item.position,grid);
+     if(!alignedPosition(p,t.item.position)){
+       // Newly dropped token: select an adjacent legal footprint if needed.
+       // Do not move existing tokens to a different square without their input.
+       if(!prev&&enableCollision()){
+         const placed=q=>({...t,center:{x:q.x+t.geom.centerOffset.x,y:q.y+t.geom.centerOffset.y}});
+         const available=q=>raw.every(o=>o.id===t.id||!overlaps(placed(q),o));
+         if(!available(p)){
+           const candidates=[];
+           for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)candidates.push({x:p.x+x*grid.dpi,y:p.y+y*grid.dpi});
+           candidates.sort((a,b)=>Math.hypot(a.x-t.item.position.x,a.y-t.item.position.y)-Math.hypot(b.x-t.item.position.x,b.y-t.item.position.y));
+           const legal=candidates.find(available);if(!legal){notice(OBR,"Não há espaço livre para encaixar o novo token.");continue}p=legal;
+         }
+       }
+       corrections.set(t.id,{position:p,expected:fingerprint(t.item)});
+     }
+   }
+   const current=corrections.size?derive(items.map(item=>corrections.has(item.id)?{...item,position:corrections.get(item.id).position}:item)):raw;
+   // Keep prior tokens not present in this snapshot out of the collision set;
+   // deletion should not trigger rollback against a now-nonexistent object.
+   const priorById=new Map(old.map(t=>[t.id,t]));const movedIds=current.filter(t=>{const prior=priorById.get(t.id);return prior&&transformFingerprint(prior.item)!==transformFingerprint(t.item)}).map(t=>t.id);
+   const collision=enableCollision()?validateBatch(old,current):{ok:true,rollback:[]};
+   if(!collision.ok){
+     const ids=[...new Set([...movedIds,...collision.rollback])];
+     await restore(stamp,ids,old,raw,"colisao");
+     // Keep accepted geometry until rollback is confirmed. New tokens and
+     // deleted tokens are already baseline in old, so nothing is resurrected.
+     accepted=old;return
+   }
+   if(corrections.size){
+     let changed=0;
+     await OBR.scene.items.updateItems([...corrections.keys()],drafts=>{
+       for(const item of drafts){const c=corrections.get(item.id);if(!c||item.locked||fingerprint(item)!==c.expected)continue;item.position={...c.position};changed++}
+     });
+     if(changed!==corrections.size){if(sameScene(stamp))schedule(await OBR.scene.items.getItems());return}
+   }
+   for(const id of movedIds)acceptedMoved.add(id);
+   const distance=trackAcceptedDistance(old,current,tracker,initiative,grid);accepted=current;rollbackAttempts.clear();await persistDistance(stamp,distance);
+ }
+ function schedule(items) {
+   latest=items;if(!ready||!leader)return;clearTimeout(timer);
+   const stamp=epoch;timer=setTimeout(()=>{timer=null;if(stamp!==epoch)return;const snapshot=latest;serial(e=>evaluate(e,snapshot)).catch(console.error)},35)
+ }
+ async function onSceneMeta(next) {
+   const stamp=epoch;if(!ready)return;
+   const turnBefore=initiative;meta=next;initiative=next?.[namespace]||{};
+   if(!leader)return
+   if(turnBefore.active!==initiative.active||turnBefore.round!==initiative.round){
+     if(!initiative.active)acceptedMoved.clear();
+     await persistDistance(stamp,syncDistanceTracker(tracker,initiative,accepted));
+   }
+ }
+ async function leadershipChange() {
+   const stamp=epoch;if(!ready)return;
+   try{const was=leader,now=await whoLeads();if(stamp!==epoch)return;if(was!==now){await resetScene();return}}
+   catch(e){console.warn("[Castelo Celeste] autoridade de colisão",e)}
+ }
+ async function newGrid(next) {
+   if(!ready)return;
+   const nextGrid={dpi:next?.dpi,meters:scaleToMeters(next?.scale),type:next?.type,measurement:next?.measurement,corner:await nativeGridCorner(OBR.scene.grid,next?.dpi,next?.type)};
+   if(!(nextGrid.dpi>0)||!nextGrid.type||!nextGrid.measurement){await resetScene();return}
+   if(!equal(grid,nextGrid)){grid=nextGrid;accepted=derive(latest);acceptedMoved.clear();if(leader)await alignExisting(epoch)}
+ }
+ function respond(actor,cmd,ok,reason="") {
+   if(typeof cmd?.requestId==="string")OBR.broadcast.sendMessage(namespace+"/collision-result",{actorId:actor.id,requestId:cmd.requestId,ok,reason},{destination:"ALL"}).catch(()=>{});
+   return ok
+ }
+ async function applyConfig(stamp,actor,cmd,quickGuard=null) {
+   if(!sameScene(stamp)||!leader)return false;
+   if(cmd.op==="collision-scene"){
+     if(actor.role!=="GM"||typeof cmd.patch!=="object"||!cmd.patch)return respond(actor,cmd,false,"Sem permissão.");
+     if(Object.keys(cmd.patch).some(k=>!["enabled","movementEnabled"].includes(k)||typeof cmd.patch[k]!=="boolean"))return respond(actor,cmd,false,"Configuração inválida.");
+     const all=await OBR.scene.items.getItems();clearTimeout(timer);timer=null;await evaluate(stamp,all);if(!sameScene(stamp))return false;
+     // Keep old movement metadata untouched; it is no longer enforced.
+     const rule={...meta?.[COLLISION_SCENE_KEY],enabled:readSceneRule(meta).enabled,...(typeof cmd.patch.enabled==="boolean"?{enabled:cmd.patch.enabled}:{})};
+     const update={[COLLISION_SCENE_KEY]:rule};meta={...meta,...update};await OBR.scene.setMetadata(update);return respond(actor,cmd,true)
+   }
+   if(!Array.isArray(cmd.ids)||cmd.ids.length!==1)return respond(actor,cmd,false,"Token inválido.");
+   const all=await OBR.scene.items.getItems(),item=all.find(t=>t.id===cmd.ids[0]);
+   if(!sameScene(stamp)||!isCollisionEditable(item,actor,!!initiative.entries?.[item?.id]))return respond(actor,cmd,false,"Sem permissão para este token.");
+   // Flush any pending committed movement before editing a setting or grant.
+   clearTimeout(timer);timer=null;await evaluate(stamp,all);if(!sameScene(stamp))return false;
+   const refreshed=await OBR.scene.items.getItems(),fresh=refreshed.find(t=>t.id===item.id);
+   if(!sameScene(stamp)||!fresh||!isCollisionEditable(fresh,actor,!!initiative.entries?.[fresh?.id]))return respond(actor,cmd,false,"O token não está mais disponível.");
+   if(cmd.op==="collision-bonus")return respond(actor,cmd,false,"O limite de deslocamento foi desativado.");
+   if(quickGuard&&(!quickGuard()||fresh.createdUserId!==actor.id||!["CHARACTER","MOUNT"].includes(fresh.layer)))return false;
+   const next=normalizeCommandSettings(fresh,refreshed,quickGuard?{...actor,role:"GM"}:actor,cmd,!!initiative.entries?.[fresh.id]);if(!next)return respond(actor,cmd,false,"Valor inválido ou não autorizado.");
+   const candidate=clone(fresh);candidate.metadata??={};candidate.metadata[COLLISION_KEY]=next;
+   if(cmd.resize){const resize=resizeForCategory(fresh,grid.dpi,next.category);if(!resize)return respond(actor,cmd,false,"Não foi possível dimensionar o token.");Object.assign(candidate,resize)}
+   if(grid.type==="SQUARE"&&!candidate.locked&&(cmd.resize||next.category!==readCollision(fresh).category)){
+     const token=deriveToken(candidate,grid.dpi,grid.meters,meta?.[statsKey]?.[fresh.id],[...knownPlayers],!!initiative.entries?.[fresh.id]);
+     if(token)candidate.position=snapFootprintPosition(token,candidate.position,grid);
+   }
+   const old=derive(refreshed),future=derive(refreshed.map(t=>t.id===fresh.id?candidate:t));
+   if(enableCollision()&&!validateBatch(old,future).ok)return respond(actor,cmd,false,"O tamanho ou a altitude invade outro token.");
+   const before=fingerprint(fresh);let changed=false;
+   await OBR.scene.items.updateItems([fresh.id],items=>{const target=items[0];if(!target||fingerprint(target)!==before||(quickGuard&&(!quickGuard()||target.createdUserId!==actor.id||!["CHARACTER","MOUNT"].includes(target.layer))))return;
+     target.metadata??={};target.metadata[COLLISION_KEY]=next;
+     if(cmd.resize)target.scale={...candidate.scale};if(!alignedPosition(target.position,candidate.position))target.position={...candidate.position};changed=true});
+   if(!changed)return respond(actor,cmd,false,"O token mudou durante a edição. Tente novamente.");
+   // Revalidate the configuration through the same scene observer.
+   schedule(await OBR.scene.items.getItems());return respond(actor,cmd,true)
+ }
+ async function handleCommand(actor,cmd) {
+   if(!cmd?.op?.startsWith?.("collision-")||!["collision-config","collision-bonus","collision-scene"].includes(cmd.op))return false;
+   if(bootPromise)await bootPromise;
+   return serial(stamp=>applyConfig(stamp,actor,cmd));
+ }
+ async function guardAdvance(id) {
+   if(!ready||!leader||!id)return true;
+   return serial(async stamp=>{
+     clearTimeout(timer);timer=null;const items=await OBR.scene.items.getItems();await evaluate(stamp,items);
+     if(!sameScene(stamp)||!leader||!enableCollision())return true;
+     const fresh=derive(await OBR.scene.items.getItems()),actor=fresh.find(t=>t.id===id);
+     if(!actor?.isPC||!acceptedMoved.has(id))return true; // grandfather overlap on initial scene load
+     const check=validateEndTurn(id,fresh);if(!check.ok){notice(OBR,"O token precisa terminar o turno em um espaço desocupado.");return false}
+     return true
+   })
+ }
+ async function registerMenu() {
+   const user=await OBR.player.getId();
+   const select=[{key:"type",value:"IMAGE"}];
+   const icon=new URL("./collision-icon-v130b.svg",location.href).href;
+   await OBR.contextMenu.create({id:namespace+"/collision-editor",icons:[
+     {icon,label:"Tamanho e voo",filter:{roles:["GM"],min:1,max:1,every:select}},
+     {icon,label:"Tamanho e voo",filter:{roles:["PLAYER"],min:1,max:1,every:[...select,{key:"createdUserId",value:user},{key:"visible",value:true}]}}
+   ],embed:{url:new URL("./collision-editor-v146.html",location.href).href,height:425}});
+ }
+ OBR.scene.onReadyChange(()=>resetScene());
+ OBR.scene.items.onChange(items=>schedule(items));
+ OBR.scene.onMetadataChange(m=>serial(()=>onSceneMeta(m)).catch(console.error));
+ OBR.scene.grid.onChange(g=>serial(()=>newGrid(g)).catch(console.error));
+ OBR.party.onChange(()=>leadershipChange());OBR.player.onChange(p=>{if(!me||p.id!==me.id||p.role!==me.role||p.connectionId!==me.connectionId)leadershipChange()});
+ OBR.broadcast.onMessage(namespace+"/collision-notification",async ({data,connectionId})=>{
+   if(!data?.owners?.includes(me?.id)||me?.role!=="PLAYER")return;
+   const others=await OBR.party.getPlayers(),gm=others.filter(p=>p.role==="GM").sort((a,b)=>String(a.connectionId).localeCompare(String(b.connectionId)))[0];
+   if(gm?.connectionId===connectionId)notice(OBR,"Movimento bloqueado pela colisão.");
+ });
+ registerMenu().catch(console.error);resetScene();
+ async function configureNew(actor,cmd,guard){if(bootPromise)await bootPromise;return serial(stamp=>guard()?applyConfig(stamp,actor,cmd,guard):false)}
+ return {handleCommand,configureNew,guardAdvance,dispose:()=>{epoch++;ready=false;clearTimeout(timer)}};
+}

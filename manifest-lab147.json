@@ -1,0 +1,16 @@
+{
+  "name": "Castelo Celeste · Laboratório 1.4.7",
+  "version": "1.4.7",
+  "manifest_version": 1,
+  "author": "Sociedade",
+  "description": "Iniciativa, atributos, auras, voo, encaixe na grade e configuração rápida de novos tokens.",
+  "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-emblem.svg",
+  "action": {
+    "title": "Iniciativa Castelo Celeste",
+    "icon": "https://darksider22.github.io/iniciativa-da-sociedade/castle-action.svg",
+    "popover": "https://darksider22.github.io/iniciativa-da-sociedade/index-v147.html",
+    "height": 490,
+    "width": 330
+  },
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v147.html"
+}
