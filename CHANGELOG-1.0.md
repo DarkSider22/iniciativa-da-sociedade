@@ -76,3 +76,7 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 
 ### Revisão técnica 1.4.19
 - Removida a chave redundante de automação da aura. Cura, Defesa e sustentação configuradas funcionam automaticamente enquanto a aura estiver ativa; desativar a aura suspende efeitos e custos.
+
+### Revisão técnica 1.4.20
+- Defesa de aura: maior bônus efetivamente recebido mantém-se até reiniciar o combate, não muda a Defesa base; a regra de alcance antiga fica preservada no código de backup. Reiniciar limpa o registro; auras já sobrepostas precisam de nova exposição. Cura e sustentação permanecem inalteradas.
+- Ferramenta Áreas: cone, linha, esfera/círculo e quadrado/cubo. Regra do Castelo padrão (grade quadrada, 50% de cobertura, cones cardinais 60° e diagonais 90°, sem o conjurador, esferas em cantos). Lista todos os alvos visíveis sem aplicar dano. Coberturas alternativas para outras mesas; grades não compatíveis com estimativa sinalizada.
