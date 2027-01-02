@@ -1,6 +1,6 @@
 {
   "name": "Iniciativa Castelo Celeste · 1.0 oficial",
-  "version": "1.4.24",
+  "version": "1.4.25",
   "manifest_version": 1,
   "author": "Sociedade",
   "description": "Iniciativa, atributos, auras e Defesa por cena, áreas de magia e sopros, furtividade, voo e colisão.",
@@ -12,5 +12,5 @@
     "height": 490,
     "width": 330
   },
-  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-stable.html"
+  "background_url": "https://darksider22.github.io/iniciativa-da-sociedade/background-v1425.html"
 }

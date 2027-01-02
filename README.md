@@ -1,6 +1,6 @@
 # Iniciativa Castelo Celeste — 1.0 oficial
 
-Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.24 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
+Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.25 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
 
 ## Instalação e atualização
 
@@ -10,7 +10,7 @@ https://darksider22.github.io/iniciativa-da-sociedade/manifest.json
 
 Habilite a extensão na sala. Não instale os manifests de laboratório nem acrescente parâmetros de versão ao link permanente: o Owlbear pode interpretar endereços diferentes como extensões diferentes. Atualizações preservam o endereço, o namespace dos metadados e os dados existentes.
 
-O manifest permanente aponta a duas páginas estáveis, que carregam módulos versionados exclusivos; versões históricas continuam acessíveis aos clientes que ainda guardam o manifest anterior. O GitHub Pages pode servir o manifest/páginas estáveis em cache por alguns minutos (até aproximadamente 10 minutos); depois recarregue a sala. Não é necessário reinstalar a cada versão. O provedor não permite controlar o TTL HTTP desses arquivos diretamente.
+O manifest permanente aponta para um background versionado e um painel estável, que carregam módulos versionados exclusivos; versões históricas continuam acessíveis aos clientes que ainda guardam o manifest anterior. O GitHub Pages pode servir o manifest/páginas estáveis em cache por alguns minutos (até aproximadamente 10 minutos); depois recarregue a sala. Não é necessário reinstalar a cada versão. O provedor não permite controlar o TTL HTTP desses arquivos diretamente.
 
 ## Ferramentas
 
@@ -47,3 +47,6 @@ O manifest permanente agora usa index-stable.html e background-stable.html com a
 
 ### Manutenção
 A versão técnica 1.4.22 elimina redesenhos idênticos e guarda até 16 cálculos recentes de cobertura. Arquivos históricos são preservados para compatibilidade com clientes em cache, mas não são carregados pelo painel atual.
+
+### Seleção nativa do narrador
+Ao selecionar uma apresentação furtiva, a extensão redireciona a seleção do mestre para o token compartilhado real. Delete e Transform Image nativos passam a operar no original; a remoção de réplicas locais por atualização de visibilidade nunca é interpretada como exclusão. Jogadores conservam suas permissões.
