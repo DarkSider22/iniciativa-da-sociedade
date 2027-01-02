@@ -91,3 +91,6 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 ### Revisão técnica 1.4.22
 - Correção do HTML estável do painel para carregar os seletores de áreas atuais.
 - Limpeza da rotina de renderização: reúso de cobertura calculada, nenhuma atualização local para formas idênticas e heartbeat sem redesenho desnecessário. Arquivos históricos preservados.
+
+### Revisão técnica 1.4.23
+- Áreas de magia passam a funcionar como desenhos nativos: tamanho definido pelo arrasto, prévia compartilhada, seleção e remoção diretamente no mapa, múltiplas áreas simultâneas e persistência na cena. A geometria mantém as regras do Castelo; alvos visíveis continuam marcados individualmente. Reiniciar combate remove áreas e marcas.
