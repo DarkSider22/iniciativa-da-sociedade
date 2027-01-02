@@ -94,3 +94,8 @@ O código histórico é consultável em https://github.com/DarkSider22/iniciativ
 
 ### Revisão técnica 1.4.23
 - Áreas de magia passam a funcionar como desenhos nativos: tamanho definido pelo arrasto, prévia compartilhada, seleção e remoção diretamente no mapa, múltiplas áreas simultâneas e persistência na cena. A geometria mantém as regras do Castelo; alvos visíveis continuam marcados individualmente. Reiniciar combate remove áreas e marcas.
+
+### Revisão técnica 1.4.24
+- Mestre usa Movimento nativo por padrão para redimensionar, girar, editar e excluir tokens. A colisão por prévia permanece como modo opcional; a validação compartilhada dos movimentos continua.
+- Mestre pode redimensionar pelo editor de tamanho mesmo quando o token está bloqueado, preservando o bloqueio. Réplicas furtivas aceitam transformações autorizadas do mestre e encaminham ao original; jogadores mantêm suas restrições.
+- A ação de exclusão explícita do mestre resolve seleção de réplicas para o token original. Clicar na ferramenta Áreas também permite seleção normal.

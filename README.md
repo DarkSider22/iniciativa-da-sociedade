@@ -1,6 +1,6 @@
 # Iniciativa Castelo Celeste — 1.0 oficial
 
-Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.23 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
+Extensão de Owlbear Rodeo em português, criada para reunir ferramentas da mesa em um painel integrado. A versão pública 1.0 oficial usa o identificador técnico 1.4.24 para preservar atualizações monotônicas. O histórico técnico continua acessível; consulte [CHANGELOG-1.0.md](CHANGELOG-1.0.md).
 
 ## Instalação e atualização
 
